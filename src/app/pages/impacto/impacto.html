@@ -1,0 +1,28 @@
+<h2>Meu impacto</h2>
+
+<div class="stats">
+  <div class="stat">
+    <strong>{{ concluidos().length }}</strong>
+    <span>itens reaproveitados</span>
+  </div>
+  <div class="stat">
+    <strong>{{ kgEvitados().toFixed(1) }} kg</strong>
+    <span>de lixo evitado (estimativa)</span>
+  </div>
+</div>
+
+<section class="meta">
+  <h3>Meta semanal</h3>
+  <p>{{ concluidosNaSemana() }} de {{ metaSemanal }} itens concluídos nos últimos 7 dias</p>
+  <div class="barra">
+    <div class="barra-fill" [style.width.%]="progresso()"></div>
+  </div>
+  @if (progresso() >= 100) {
+    <p class="parabens">🎉 Meta da semana batida!</p>
+  }
+</section>
+
+<section class="dica">
+  <h3>💡 Dica do dia</h3>
+  <p>{{ dicaDoDia }}</p>
+</section>

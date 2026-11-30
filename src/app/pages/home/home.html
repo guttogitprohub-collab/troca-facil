@@ -1,0 +1,31 @@
+<section class="form">
+  <h2>Anunciar um item</h2>
+  <input placeholder="Nome do item (ex: Jaqueta jeans)" [(ngModel)]="nome" />
+
+  <select [(ngModel)]="categoria">
+    @for (c of categorias; track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+
+  <select [(ngModel)]="tipo">
+    <option value="doacao">Doação</option>
+    <option value="troca">Troca</option>
+  </select>
+
+  <input placeholder="Contato (WhatsApp ou e-mail)" [(ngModel)]="contato" />
+  <button class="btn-add" (click)="adicionar()">Adicionar item</button>
+</section>
+
+<section>
+  <h2>Itens disponíveis ({{ servico.itens().length }})</h2>
+
+  @for (item of servico.itens(); track item.id) {
+    <app-item-card
+      [item]="item"
+      (concluir)="servico.alternarConcluido($event)"
+      (remover)="servico.remover($event)" />
+  } @empty {
+    <p class="vazio">Nenhum item ainda. Anuncie o primeiro!</p>
+  }
+</section>

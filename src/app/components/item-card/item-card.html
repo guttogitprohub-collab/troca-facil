@@ -1,0 +1,15 @@
+<div class="card" [class.concluido]="item().concluido">
+  <div class="info">
+    <span class="badge" [class.troca]="item().tipo === 'troca'" [class.doacao]="item().tipo === 'doacao'">
+      {{ item().tipo === 'troca' ? 'Troca' : 'Doação' }}
+    </span>
+    <h3>{{ item().nome }}</h3>
+    <p>{{ item().categoria }} · Contato: {{ item().contato || 'não informado' }}</p>
+  </div>
+  <div class="acoes">
+    <button class="btn-ok" (click)="concluir.emit(item().id)">
+      {{ item().concluido ? 'Reabrir' : 'Concluir' }}
+    </button>
+    <button class="btn-del" (click)="remover.emit(item().id)">Remover</button>
+  </div>
+</div>
